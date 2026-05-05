@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f0e8ff;
+  --foreground: #2d1b69;
 }
 
 @theme inline {
@@ -12,15 +12,52 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ===== ぷよ色 CSS 変数 ===== */
+[data-color="red"]    { background: radial-gradient(circle at 35% 30%, #fca5a5, #ef4444 60%, #b91c1c); --puyo-shine: #fca5a5; }
+[data-color="blue"]   { background: radial-gradient(circle at 35% 30%, #93c5fd, #3b82f6 60%, #1d4ed8); --puyo-shine: #93c5fd; }
+[data-color="green"]  { background: radial-gradient(circle at 35% 30%, #86efac, #22c55e 60%, #15803d); --puyo-shine: #86efac; }
+[data-color="yellow"] { background: radial-gradient(circle at 35% 30%, #fde047, #eab308 60%, #a16207); --puyo-shine: #fde047; }
+[data-color="ojama"]  { background: radial-gradient(circle at 35% 30%, #d1d5db, #6b7280 60%, #374151); --puyo-shine: #d1d5db; }
+
+/* ===== ぷよボディ共通 ===== */
+.puyo-body {
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.15), 2px 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ===== アニメーション ===== */
+@keyframes puyo-vanish {
+  0%   { transform: scale(1);   opacity: 1; }
+  40%  { transform: scale(1.3); opacity: 0.8; }
+  100% { transform: scale(0);   opacity: 0; }
+}
+
+@keyframes puyo-land {
+  0%   { transform: scaleY(1) scaleX(1); }
+  25%  { transform: scaleY(0.65) scaleX(1.4); }
+  55%  { transform: scaleY(1.15) scaleX(0.9); }
+  75%  { transform: scaleY(0.95) scaleX(1.05); }
+  100% { transform: scaleY(1) scaleX(1); }
+}
+
+@keyframes chain-popup {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  40%  { transform: scale(1.3) rotate(5deg);  opacity: 1; }
+  70%  { transform: scale(1) rotate(0deg);    opacity: 1; }
+  100% { transform: scale(0.8);               opacity: 0; }
+}
+
+@keyframes gameover-slide {
+  0%   { transform: translateY(-20px); opacity: 0; }
+  100% { transform: translateY(0);     opacity: 1; }
+}
+
+.puyo-vanishing { animation: puyo-vanish 0.4s ease-in forwards; }
+.puyo-landing   { animation: puyo-land   0.25s ease-out; }
+.chain-popup    { animation: chain-popup 1.2s ease-out forwards; }
+.gameover-slide { animation: gameover-slide 0.3s ease-out; }
